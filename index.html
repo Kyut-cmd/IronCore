@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <title>IronCore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo"><span>Iron</span>Core</div>
+    <nav class="menu">
+      <a href="#" data-page="accueil">Accueil</a>
+      <a href="#" data-page="bibliotheque">Bibliothèque</a>
+      <a href="#" data-page="createur">Créer</a>
+      <a href="#" data-page="seances">Mes séances</a>
+      <a href="#" data-page="profil">Profil</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="page active">
+      <div class="hero">
+        <h1><span>Iron</span>Core</h1>
+        <p class="tagline">Construis tes séances, lance-les, progresse. Toute ta musculation au même endroit.</p>
+        <div class="hero-actions">
+          <button class="btn accent" data-page="createur">Créer ma séance</button>
+          <button class="btn secondary" data-page="bibliotheque">Voir la bibliothèque</button>
+        </div>
+      </div>
+
+      <h2>Ce que tu peux faire</h2>
+      <p class="muted">Tout ce qu'il faut pour une bonne séance.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="ico">📚</div>
+          <div><h3>Bibliothèque par muscle</h3><p>Des exercices classés par groupe musculaire, avec des conseils d'exécution.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ico">🛠️</div>
+          <div><h3>Crée ton programme</h3><p>Choisis tes exercices, règle les séries, les répétitions et le repos.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ico">💾</div>
+          <div><h3>Garde tes séances</h3><p>Retrouve tous tes programmes dans « Mes séances », prêts à lancer.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ico">⏱️</div>
+          <div><h3>Séance guidée</h3><p>Lance ta séance : série après série, avec le compte à rebours du repos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibliotheque" class="page">
+      <div id="biblio-muscles">
+        <h2>Bibliothèque</h2>
+        <p class="muted">Touche un muscle pour voir ses exercices.</p>
+        <div id="liste-muscles"></div>
+      </div>
+      <div id="biblio-exos" hidden>
+        <button class="back-btn" id="biblio-retour">← Retour aux muscles</button>
+        <h2 id="nom-muscle"></h2>
+        <div id="exercices"></div>
+      </div>
+    </section>
+
+    <section id="createur" class="page">
+      <h2>Créer une séance</h2>
+      <p class="muted">Donne un nom, ajoute des exercices, règle-les, puis enregistre.</p>
+      <input type="text" id="nom-seance" placeholder="Nom de la séance (ex : Pecs et triceps)">
+
+      <h3>Ma séance</h3>
+      <div id="seance-en-cours"></div>
+      <button class="btn accent full" id="enregistrer">Enregistrer la séance</button>
+
+      <h3 class="section-title">Ajouter un exercice</h3>
+      <div id="choix-muscles"></div>
+      <div id="choix-exos" hidden>
+        <button class="back-btn" id="choix-retour">← Retour aux muscles</button>
+        <div id="choix-exos-liste"></div>
+      </div>
+    </section>
+
+    <section id="seances" class="page">
+      <h2>Mes séances</h2>
+      <p class="muted">Tes programmes enregistrés sur cet appareil.</p>
+      <div id="liste-seances"></div>
+    </section>
+
+    <section id="lancer" class="page">
+      <button class="back-btn" id="quitter">← Quitter la séance</button>
+      <h2 id="lancer-titre"></h2>
+      <p class="muted" id="lancer-progression"></p>
+      <div id="lancer-contenu"></div>
+    </section>
+
+    <section id="profil" class="page">
+      <h2>Mon profil</h2>
+      <p class="muted">Ton espace personnel.</p>
+      <div class="card">
+        <h3>Compte</h3>
+        <p>La connexion par email ou Google arrivera dans une prochaine étape.</p>
+      </div>
+      <div class="card">
+        <h3>Mes séances</h3>
+        <p>Pour l'instant, tes séances sont enregistrées sur cet appareil.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 IronCore</footer>
+
+  <nav class="tabbar">
+    <a href="#" data-page="accueil"><span class="ico">🏠</span>Accueil</a>
+    <a href="#" data-page="bibliotheque"><span class="ico">📚</span>Biblio</a>
+    <a href="#" data-page="createur"><span class="ico">➕</span>Créer</a>
+    <a href="#" data-page="seances"><span class="ico">📋</span>Séances</a>
+    <a href="#" data-page="profil"><span class="ico">👤</span>Profil</a>
+  </nav>
+
+  <script src="exercices.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
