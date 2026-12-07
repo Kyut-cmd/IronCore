@@ -20,8 +20,8 @@ function ecrireSeances(liste) {
 // ---------- Navigation ----------
 function showPage(nom) {
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === nom));
-  document.querySelectorAll('.menu a').forEach(a => a.classList.toggle('actif', a.dataset.page === nom));
-  window.scrollTo(0, 0);
+  document.querySelectorAll('.menu a, .tabbar a').forEach(a => a.classList.toggle('actif', a.dataset.page === nom));
+   window.scrollTo(0, 0);
   if (nom === 'seances') afficherSeances();
   if (nom === 'createur') afficherSeanceEnCours();
 }
