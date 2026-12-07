@@ -16,6 +16,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       padding: 1.25rem 1.5rem;
       border-bottom: 1px solid #eee;
     }
@@ -30,7 +32,7 @@
     .page.active { display: block; }
     .hero { text-align: center; padding: 3rem 0; }
     h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); margin-bottom: 1rem; }
-    h2 { margin-bottom: 1rem; }
+    h2 { margin-bottom: 1.25rem; }
     p.tagline { color: #555; margin: 0 auto 2rem; max-width: 420px; line-height: 1.5; }
     .btn {
       background: #1a1a1a;
@@ -40,6 +42,35 @@
       border-radius: 8px;
       font-size: 1rem;
       cursor: pointer;
+    }
+    .muscle-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .exercise {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .exercise h3 { margin-bottom: 0.3rem; font-size: 1rem; }
+    .exercise p { color: #666; font-size: 0.9rem; line-height: 1.4; }
+    .back-btn {
+      background: none;
+      border: none;
+      color: #1a1a1a;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      text-decoration: underline;
     }
     .card {
       border: 1px solid #eee;
@@ -76,22 +107,12 @@
   </section>
 
   <section id="bibliotheque" class="page">
-    <h2>Bibliothèque de mouvements</h2>
-    <div class="card">
-      <h3>Course à pied</h3>
-      <p>Fractionné, footing, côtes et endurance.</p>
-    </div>
-    <div class="card">
-      <h3>Vélo</h3>
-      <p>Intervalles, cadence et sorties longues.</p>
-    </div>
-    <div class="card">
-      <h3>Natation</h3>
-      <p>Crawl, dos, brasse et séries de nage.</p>
-    </div>
-    <div class="card">
-      <h3>Musculation</h3>
-      <p>Pectoraux, dos, jambes, épaules et bras.</p>
+    <h2 id="titre-biblio">Bibliothèque de mouvements</h2>
+    <div id="liste-muscles"></div>
+    <div id="liste-exercices" style="display:none;">
+      <button class="back-btn" id="retour">← Retour aux muscles</button>
+      <h2 id="nom-muscle"></h2>
+      <div id="exercices"></div>
     </div>
   </section>
 
@@ -110,6 +131,56 @@
   <footer>© 2026 Mon Site Sport</footer>
 
   <script>
+    const bibliotheque = {
+      "Pecs": ["Développé couché", "Écarté à la poulie", "Pompes", "Développé incliné haltères", "Dips"],
+      "Dos": ["Tirage vertical", "Rowing barre", "Tractions", "Rowing haltère unilatéral", "Tirage horizontal"],
+      "Trapèzes": ["Shrugs haltères", "Shrugs barre", "Tirage menton"],
+      "Deltoïdes": ["Développé militaire", "Élévations latérales", "Oiseau", "Développé haltères assis"],
+      "Biceps": ["Curl barre", "Curl haltères", "Curl marteau", "Curl pupitre"],
+      "Triceps": ["Extension poulie haute", "Barre au front", "Dips banc", "Extension haltère nuque"],
+      "Avant-bras": ["Curl poignet", "Curl inversé", "Marche du fermier"],
+      "Abdos": ["Crunch", "Relevé de jambes", "Planche", "Crunch poulie", "Russian twist"],
+      "Lombaires": ["Hyperextensions", "Soulevé de terre", "Bon matin"],
+      "Fessiers": ["Hip thrust", "Squat", "Fentes", "Soulevé de terre roumain", "Abduction poulie"],
+      "Ischio-jambiers": ["Leg curl allongé", "Soulevé de terre roumain", "Leg curl assis", "Good morning"],
+      "Quadriceps": ["Squat", "Leg extension", "Presse à cuisses", "Fentes", "Squat bulgare"],
+      "Mollets": ["Mollets debout", "Mollets assis", "Mollets à la presse"]
+    };
+
+    const listeMuscles = document.getElementById('liste-muscles');
+    const listeExercices = document.getElementById('liste-exercices');
+    const exercicesDiv = document.getElementById('exercices');
+    const nomMuscle = document.getElementById('nom-muscle');
+    const titreBiblio = document.getElementById('titre-biblio');
+
+    Object.keys(bibliotheque).forEach(muscle => {
+      const btn = document.createElement('button');
+      btn.className = 'muscle-btn';
+      btn.textContent = muscle;
+      btn.addEventListener('click', () => afficherMuscle(muscle));
+      listeMuscles.appendChild(btn);
+    });
+
+    function afficherMuscle(muscle) {
+      listeMuscles.style.display = 'none';
+      titreBiblio.style.display = 'none';
+      listeExercices.style.display = 'block';
+      nomMuscle.textContent = muscle;
+      exercicesDiv.innerHTML = '';
+      bibliotheque[muscle].forEach(nom => {
+        const div = document.createElement('div');
+        div.className = 'exercise';
+        div.innerHTML = '<h3>' + nom + '</h3><p>Exercice ciblant : ' + muscle.toLowerCase() + '.</p>';
+        exercicesDiv.appendChild(div);
+      });
+    }
+
+    document.getElementById('retour').addEventListener('click', () => {
+      listeExercices.style.display = 'none';
+      listeMuscles.style.display = 'block';
+      titreBiblio.style.display = 'block';
+    });
+
     const links = document.querySelectorAll('[data-page]');
     const pages = document.querySelectorAll('.page');
 
